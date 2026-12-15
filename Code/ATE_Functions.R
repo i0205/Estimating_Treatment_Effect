@@ -157,7 +157,11 @@ sim_fun=function(n=2000, #sample size in a single simulation
     }
   }
   
-  return(sim_mon_cost_data=sim_monthly_X)
+  # return(sim_mon_cost_data=sim_monthly_X)
+  return(list(
+    sim_mon_cost_data = sim_monthly_X,
+    patient_data = sim_X
+  ))
   
 } #end of simulation function (sim_fun)
 
@@ -239,7 +243,7 @@ trt_val=sort(unique(in_data$TREATMENT))
 #Choosing I-Spline for accumulative prediction
 #********************************************
 
-spln=iSpline(x=c(1:max(in_data$MONTH)), df = NULL, 
+spln=iSpline(x=c(min((in_data$MONTH)):max(in_data$MONTH)), df = NULL, 
                knots = seq(knot_start, knot_end,knot_gap), degree = 3L,intercept = F) 
 spln=cbind(1,spln)
 #Prediction for Control
@@ -308,9 +312,9 @@ plot_func=function(obs_data=obs_cost,
                          est_iptw=est_cost_IPTW,
                          tot_mon=c(1:24),title=c("Plot"), 
                          ylim=c(0,2000), y_lab="Cost Diff ($)",
-                         CI_IPTW=1, # 1 for Yes;
                          std_iptw=std_cost_IPTW,
-                         no_IPTW=1, # 1 for Yes;
+                         std_no_iptw=std_cost_no_IPTW,
+                         CI_IPTW=1, # 1 for Yes;
                          h_abl=0 # 1 for abline-h;
                          ){
   par(mar = c(5,5,4,2))
@@ -333,17 +337,22 @@ plot_func=function(obs_data=obs_cost,
   
   #Estimation with IPTW
   lines(tot_mon,est_iptw, lwd=5,col="red",lty=2) 
+  #Estimation without IPTW
+  lines(tot_mon,est_no_iptw, lwd=5,col="blue",lty=3)
   
   # CI for IPTW
   if (CI_IPTW==1){
     ci_L_iptw= est_iptw - 2*std_iptw
     ci_U_iptw= est_iptw + 2*std_iptw
     
-    lines(tot_mon,ci_L_iptw, lwd=1,col="black",lty=3)
-    lines(tot_mon,ci_U_iptw, lwd=1,col="black",lty=3)
+    ci_L_no_iptw= est_no_iptw - 2*std_no_iptw
+    ci_U_no_iptw= est_no_iptw + 2*std_no_iptw
+    
+    lines(tot_mon,ci_L_iptw, lwd=1,col="red",lty=2)
+    lines(tot_mon,ci_U_iptw, lwd=1,col="red",lty=2)
+    lines(tot_mon,ci_L_no_iptw, lwd=1,col="blue",lty=3)
+    lines(tot_mon,ci_U_no_iptw, lwd=1,col="blue",lty=3)
   } 
-  if (no_IPTW==1){  #Estimation without IPTW
-  lines(tot_mon,est_no_iptw, lwd=5,col="blue",lty=3)
-  } 
+
 }
 
