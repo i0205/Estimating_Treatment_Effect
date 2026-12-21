@@ -1,6 +1,6 @@
 library(splines2)
 library(glmnet)
-
+library(survival)
 #******************************************************************************
 #******************************************************************************
 #.                        FUNCTION 1: SIMULATION DATASET FUNCTION ####
@@ -50,7 +50,7 @@ sim_fun=function(n=2000, #sample size in a single simulation
   
   #Months Alive
   #*********************************
-  sim_X$MONTH_TOT_con_trt2=round(rexp(n,1/(50+X_mat%*%delta_e )))
+  sim_X$MONTH_TOT_con_trt2 = round(rexp(n, 1 / (18 + X_mat %*% delta_e)))
   sim_X$MONTH_TOT_trt1=sim_X$MONTH_TOT_con_trt2+ round(rexp(n,1/(5)))
   #Assumption: Trt 1 gives higher life expectancy (+exp(5) months).
   sim_X$MONTH_TOT = ifelse(sim_X$TREATMENT==1, sim_X$MONTH_TOT_trt1, sim_X$MONTH_TOT_con_trt2 ) 
@@ -185,7 +185,7 @@ sim_fun=function(n=2000, #sample size in a single simulation
 ATE_IPTW_FUNC=function(in_data=data_per_month, #data_per_month;
                         iptw=1, #1 for Yes ;
                         acc_mon='MON', #ACC or MON;
-                       knot_gap=2, #smoothing value for knot seq
+                       knot_gap=1, #smoothing value for knot seq
                        lambda='best' # provide single value for use instead
                       ){
 

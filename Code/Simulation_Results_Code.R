@@ -81,7 +81,7 @@ start_time=Sys.time()
   mon_iptw=ATE_IPTW_FUNC(in_data=data_per_month, #input dataset;
                          iptw=1, #1 or 0;
                          acc_mon='MON', #ACC or MON;
-                         knot_gap=2, #smoothing value for knot seq
+                         knot_gap=1, #smoothing value for knot seq
                          lambda='best' # provide value for use instead
                          )
   est_mon_cost_iptw_trt_0[,m] = mon_iptw$est_trt_0 
@@ -97,7 +97,7 @@ start_time=Sys.time()
   mon_no_iptw=ATE_IPTW_FUNC(in_data=data_per_month, #input dataset;
                             iptw=0, #1 or 0;
                             acc_mon='MON', #ACC or MON;
-                            knot_gap=2 , #smoothing value for knot seq
+                            knot_gap=24 , #smoothing value for knot seq
                             lambda='best' # provide value for use instead
                             )
   est_mon_cost_no_iptw_trt_0[,m] = mon_no_iptw$est_trt_0 
@@ -127,7 +127,7 @@ start_time=Sys.time()
   acc_iptw=ATE_IPTW_FUNC(in_data=data_per_month, #input dataset;
                          iptw=1, #1 or 0;
                          acc_mon='ACC', #ACC or MON;
-                         knot_gap=2, #smoothing value for knot seq
+                         knot_gap=24, #smoothing value for knot seq
                          lambda='best' # provide value for use instead
                          )
   est_acc_cost_iptw_trt_0[,m] = acc_iptw$est_trt_0 
@@ -143,7 +143,7 @@ start_time=Sys.time()
   acc_no_iptw=ATE_IPTW_FUNC(in_data=data_per_month, #input dataset;
                             iptw=0, #1 or 0;
                             acc_mon='ACC', #ACC or MON;
-                            knot_gap=2, #smoothing value for knot seq
+                            knot_gap=24, #smoothing value for knot seq
                             lambda='best' # provide value for use instead
                             )
   est_acc_cost_no_iptw_trt_0[,m] = acc_no_iptw$est_trt_0 
